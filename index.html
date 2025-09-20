@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Secure Vision</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-image: url('background-cctv.png');
+      background-color: #59636d;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 20px;
+    }
+    .modal {
+  display: none; /* hidden by default */
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  z-index: 999;
+}
+
+.login-card {
+    background-color: #f9fbff;
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    max-width: 280px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin: 20px;
+  }
+  .login-card img {
+    width: 120px;
+    height: auto;
+    border-radius: 50%; /* Optional: circular image */
+    margin-bottom: 20px;
+    }
+  .login-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    background-color: #eef5ff;
+  }
+  .login-card h3 {
+    margin: 10px 0 5px;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  .login-card p {
+    font-size: 0.95rem;
+    color: #333;
+    margin-bottom: 16px;
+  }
+ .login-btn {
+    background-color: #9c27b0;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .login-btn:hover {
+    background-color: #7b1fa2;
+  }
+  .login-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .login-btn,.signup-btn {
+      padding: 8px 14px;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      color: white;
+      transition: 0.3s;
+    }
+    .login-btn { background-color: #007bff; }
+    .signup-btn { background-color: #28a745; }
+    .login-btn:hover { background-color: #0056b3; }
+    .signup-btn:hover { background-color: #1e7e34; }
+    .login-btn:active, .signup-btn:active { transform: scale(0.95); }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: #515355;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      margin: 0;
+      color: white;
+      font-size: 2em;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+
+.features-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px; /* Add spacing between cards */
+  padding: 20px;
+}
+
+
+.modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.4);
+    }
+
+    #signupModal {
+  background: url('signup-bg.jpeg') no-repeat center center;
+  background-size: cover;
+  display: none; /* keep modal hidden initially */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+}
+
+    .modal-content {
+      background: rgba(255,255,255,0.8);
+      margin: 10% auto;
+      padding: 30px;
+      border: 1px solid #888;
+      width: 320px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+    .modal-content input {
+      padding: 10px;
+      font-size: 14px;
+    }
+    .modal-content button {
+      padding: 10px;
+      background-color: #28a745;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .modal-content button:hover {
+      background-color: #1e7e34;
+    }
+
+    .testimonial-section {
+  background-image: url("wocs.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 60px 20px;
+}
+
+.testimonial-section h2 {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 40px;
+  color: #e0dbdb; /* Adjust based on image contrast */
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.service-section {
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.service-image {
+  width: 00px; /* Increase size */
+  height: auto;
+  display: block;
+  margin: 0 auto 10px auto; /* Center & space below */
+}
+ .row-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    }
+    .form-box {
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+      height: auto;           /* ✅ Ensure it's auto */
+      min-height: unset;      /* ✅ Remove unnecessary height */
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;   
+    }
+    .form-box img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .form-box h3,
+    .form-box p,
+    .form-box a {
+      text-align: center;  
+    }
+    .form-box input,
+    .form-box select,
+    .form-box textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    
+
+.form-box button{
+      background-color: black;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .close {
+      color: #aaa;
+      font-size: 28px;
+      font-weight: bold;
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      cursor: pointer;
+    }
+
+   
+.form-container {
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+    padding: 15px;
+    background: #fff;
+    border-radius: 8px;
+  }
+  .form-field {
+    width: 100%;
+    height: 45px;
+    margin-bottom: 15px;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+  }
+  select.form-field,
+  input.form-field,
+  textarea.form-field {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+  }
+  textarea.form-field {
+    height: 100px; /* Fixed height for message box */
+    resize: none;
+  }
+  .form-button {
+    width: 100%;
+    height: 45px;
+    background-color: #222;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .form-button:hover {
+    background-color: #444;
+  }
+  /*welcome*/
+  .home-split-layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.home-video {
+  flex: 1;
+  min-width: 50%;
+  position: relative;
+}
+.home-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home-text {
+  flex: 1;
+  background-color: rgba(255, 255, 255, 0.85); /* light background */
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #111;
+}
+.home-text h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+.home-text p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+/*3*/
+.features-container > div {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.features-container > div:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  background-color: #f8f9fa; /* Optional: subtle light background */
+}
+/*customer*/
+  .testimonial-section div[style*="background: white"] {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+.testimonial-section div[style*="background: white"]:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  background-color: #f8f9fa; /* Optional: slight light grey */
+}
+/*services*/
+section#about div[style*="background: white"] {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+section#about div[style*="background: white"]:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  background-color: #f4f7fb; /* Optional subtle hover background */
+}
+/*team members*/
+.team-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  background-color: #a9a8a8;
+  padding: 40px;
+}
+.team-member {
+  text-align: center;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 200px;
+}
+.team-member img {
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+.team-member h3 {
+  margin: 10px 0 5px;
+  font-size: 18px;
+  color: #635d5d;
+}
+.team-member p {
+  margin: 0;
+  font-size: 14px;
+  color: #9d9999;
+}
+.team-member:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(158, 149, 149, 0.3);
+}
+.team-member:hover img {
+  transform: scale(1.1);
+}
+
+/*contact*/
+.form-box {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.form-box:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  background-color: #fefefe; /* Optional: brighten background */
+}
+.horizontal-layout {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  gap: 40px; /* space between profile and form */
+  padding: 40px;
+}
+.profile-box h3,
+.profile-box p,
+.profile-box a {
+  margin: 6px 0; /* Reduced vertical spacing */
+  font-size: 0.95rem; /* Optional: tighten font size slightly */
+}
+.profile-box img {
+  margin-bottom: 10px;
+  max-width: 80px; /* Optional: slightly smaller image */
+}
+.profile-card,
+.contact-form {
+  flex: 1 1 400px;
+  background: #fff;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(167, 161, 161, 0.1);
+  border-radius: 0; /* Sharp corners */
+   display: flex;
+  flex-direction: column;
+}
+@media (max-width: 768px) {
+  .horizontal-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+.help-section {
+  text-align: center;
+  margin: 0 auto;
+  max-width: 600px; /* Optional - limits width */
+  padding: 20px;
+}
+.help-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* Full screen height */
+  text-align: center;
+}
+  </style>
+</head>
+<body>
+
+
+  
+<div class="header">
+  <div class="left-header">
+    <h1 class="glow-title">Secure Vision</h1>
+    <style>
+  body {
+    background-image: url('background-cctv.png'); /* Or use a full URL */
+    background-size: cover;         /* Cover the whole screen */
+    background-position: center;    /* Center the image */
+    background-repeat: no-repeat;   /* Don't repeat */
+    background-attachment: fixed;   /* Keep image fixed while scrolling */
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+  
+</style>
+
+</div>
+  <nav class="nav-links" style="display: flex; gap: 15px;">
+    <a href="#" onclick="showSection('home')" style="color: white;">Home</a>
+    <a href="#" onclick="showSection('about')" style="color: white; margin-right: 15px;">About Us</a>
+    <a href="#" onclick="showSection('contact')" style="color: white;">Contact Us</a>
+  </nav>
+  <div class="auth-buttons">
+    <button class="login-btn" onclick="handleLogin()">Login</button>
+    
+    <button class="signup-btn" onclick="handleSignup()">Signup</button>
+    
+  </div>
+
+</div>
+<!-- Signup Modal -->
+<div id="signupModal" class="modal">
+ <button id="SignupBtn"  class="btn btn-success">Signup</a>
+  <div class="modal-content"style="position: relative;">
+    <span class="close" onclick="closeSignupModal()" style="position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer;">&times;</span>
+    <h2>Signup</h2>
+    <input type="text" id="signupUsername" placeholder="Username" />
+    <input type="email" id="signupEmail" placeholder="Email" />
+    <input type="password" id="signupPassword" placeholder="Password" />
+    <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" />
+    
+    <select id="signupRole" style="width: 100%; padding: 10px; margin-top: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+      <option value="">Select Role</option>
+      <option value="customer">Customer</option>
+      <option value="employee">Employee</option>
+    </select>
+    <button onclick="submitSignup()"style="margin-top: 10px; background-color: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 5px;">Create Account</button>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div id="loginModal" class="modal">
+<button id="loginBtn"  class="btn btn-primary">Login</a>
+  <div class="login-selector" style="display: flex; justify-content: center; gap: 60px; margin-top: 50px;">
+    
+      <!-- Employee Login -->
+    <div class="login-card" style="text-align: center; max-width: 300px; background-color: #f3f7fa; border-radius: 12px; padding: 20px;">
+      <img src="employee.png" alt="Employee" style="width: 120px; margin-bottom: 20px;">
+      <h3>Employee Login</h3>
+      <input type="text" id="employee-username" placeholder="Email" style="width: 90%; padding: 10px; margin-top: 15px;">
+      <input type="password" id="employee-password" placeholder="Password" style="width: 90%; padding: 10px; margin-top: 10px;">
+      <button onclick="showLogin('employee')" style="margin-top: 20px; background-color: #9c27b0; color: white; padding: 10px 20px; border: none; border-radius: 20px;">Login Here →</button>
+      <div id="employee-message" class="message" style="margin-top: 10px;"></div>
+    </div>
+
+    <!-- Customer Login -->
+    <div class="login-card" style="text-align: center; max-width: 300px; background-color: #f3f7fa; border-radius: 12px; padding: 20px;">
+      <img src="customer.jpg" alt="Customer" style="width: 120px; margin-bottom: 20px;">
+      <h3>Customer Login</h3>
+      <input type="text" id="customer-username" placeholder="Email" style="width: 90%; padding: 10px; margin-top: 15px;">
+      <input type="password" id="customer-password" placeholder="Password" style="width: 90%; padding: 10px; margin-top: 10px;">
+      <button onclick="showLogin('customer')" style="margin-top: 20px; background-color: #9c27b0; color: white; padding: 10px 20px; border: none; border-radius: 20px;">Login Here →</button>
+      <div id="customer-message" class="message" style="margin-top: 10px;"></div>
+    </div>
+  </div>
+</div>
+
+<div id="home-features">
+<div class="features-container">
+<div style="flex: 1 1 300px; background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 20px; max-width: 350px; text-align: center;">
+  
+  <!-- Image -->
+  <img src="Surveillance Experts.jpeg" alt="Surveillance Icon" style="width: 300px; margin-bottom: 10px;">
+
+    <h3>Surveillance Experts</h3>
+    <p>Our team specializes in providing high-quality, top-tier camera installation services for homes, offices, retail stores, and commercial complexes. We offer customized camera setups tailored to your location’s layout and specific security needs. Using cutting-edge technology—including HD cameras, night vision, and remote access—we ensure complete peace of mind. Whether you're upgrading an existing system or installing a new one, we've got you covered. We handle everything from consultation and installation to ongoing maintenance. Your safety is our top priority—providing 24/7 protection you can trust.</p>
+  </div>
+
+
+  <div style="flex: 1 1 300px; background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 20px; max-width: 350px; text-align: center;">
+  
+  <!-- Image -->
+  <img src="Fast Response.jpeg" alt="Fast Response" style="width: 300px; margin-bottom: 10px;">
+
+    <h3>Fast Response</h3>
+    <p>We understand that security concerns need immediate attention—no long waits or callbacks. Our dedicated support team is available to take your queries and book appointments swiftly. Onsite technicians can often arrive the same day, especially for emergency requests. We prioritize urgent installations, repairs, and maintenance with full efficiency. Get live tracking, real-time updates, and rapid assistance whenever needed. Your time is valuable—let us handle the rest with speed and professionalism.</p>
+  </div>
+
+
+  <div style="flex: 1 1 300px; background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 20px; max-width: 350px; text-align: center;">
+  
+  <!-- Image -->
+  <img src="Technicians.jpeg" alt="Surveillance Icon" style="width: 300px; margin-bottom: 10px;">
+
+    <h3>Professional Technicians</h3>
+    <p>Our technicians are licensed, background-verified, and trained to meet the highest standards. They bring years of experience in camera installation, network configuration, and system troubleshooting. From single homes to large-scale businesses, our team handles all job sizes with precision. We focus on clean, non-invasive installation and full post-installation support. Courteous, punctual, and well-equipped—they respect your space and time. Your project is completed safely, efficiently, and correctly—the first time.</p>
+  </div>
+  </div>
+</div>
+
+<!-- HOME SECTION -->
+ 
+<section id="home" class="home-split-layout">
+  <!-- Left: Video -->
+  <div class="home-video">
+    <video autoplay muted loop playsinline>
+      <source src="background view .mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <div class="home-content">
+  <div style="text-align: center; margin-bottom: 30px; background: rgba(255,255,255,0.8); padding: 20px; border-radius: 10px;">
+  <h2 style="color: rgba(70, 68, 68, 0.8);">Welcome to SecureVision</h2>
+  <p>Your trusted partner in home and office surveillance. Where your safety is our top priority. In today’s world, ensuring the security of your home, business, or commercial property is no longer a luxury, but a necessity. At SecureVision, we bring you comprehensive surveillance solutions designed to meet the unique needs of every client. Whether you're looking to secure a private residence, monitor a large office complex, or upgrade your existing system, we provide high-performance CCTV systems that combine reliability, innovation, and ease of use. Our services go beyond installation—we offer expert consultation, structured planning, precise cabling, mobile app integration, and ongoing technical support. Our certified technicians are equipped to handle everything from basic setups to complex networks, always ensuring minimal disruption and maximum coverage. With features like night vision, remote viewing, cloud storage, and instant alerts, our systems empower you to monitor your surroundings anytime, anywhere. From the first contact to final installation—and long after—we stay committed to your security🔒. Fast service, transparent pricing, and dependable maintenance make SecureVision the smart choice for modern surveillance. Book your appointment today and experience what 24/7 protection truly means. 🛡️Every property is different, and so is our approach—we tailor each solution to fit your exact environment and goals. With SecureVision, you're not just installing cameras; you're gaining a long-term security partner dedicated to your peace of mind.
+We also provide regular system health checks and performance optimization to ensure your security setup remains as effective as day one.</p>
+</div>
+
+  <form id="appointmentForm">
+    <div class="form-group"></div>
+  
+  <form id="appointmentForm">
+    <div class="form-group"></div>
+  </form>
+  
+</section>
+
+
+<div style="background: rgba(255,255,255,0.8); padding: 10px; border-radius: 5px; margin-top: 30px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+  
+  <div style="margin-top: 20px; animation:  infinite;">
+    <!-- Testimonials Section -->
+     <div class="testimonial-section">
+
+  <section style="text-align: center; padding: 40px; color: white;">
+  <h2 style="margin-bottom: 30px;">What Our Customers Say</h2>
+
+  <div style="
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  ">
+
+    <!-- Testimonial 1 -->
+    <div style="background: white; color: black; padding: 20px; border-radius: 10px;">
+      ✅ "Got 6 CCTV cameras installed in just a few hours. Clean work, no mess, and friendly staff!"<br><br>
+      — <strong>Anil Kumar</strong>
+    </div>
+
+    <!-- Testimonial 2 -->
+    <div style="background: white; color: black; padding: 20px; border-radius: 10px;">
+      ✅ "Super quick service. Booked on Monday, system was up and running by Tuesday evening!"<br><br>
+      — <strong>Deepa Nair</strong>
+    </div>
+
+    <!-- Testimonial 3 -->
+    <div style="background: white; color: black; padding: 20px; border-radius: 10px;">
+      ✅ "Team arrived on time, explained everything patiently, and completed the setup faster than expected."<br><br>
+      — <strong>Rahul Mehta</strong>
+    </div>
+
+    <!-- Testimonial 4 -->
+    <div style="background: white; color: black; padding: 20px; border-radius: 10px;">
+      ✅ "From consultation to final setup—everything was handled professionally. Cameras are working great!"<br><br>
+      — <strong>Kavita Shah</strong>
+    </div>
+
+    <!-- Testimonial 5 -->
+    <div style="background: white; color: black; padding: 20px; border-radius: 10px;">
+      ✅ "Excellent support even after installation. Helped me set up the mobile app remotely in minutes."<br><br>
+      — <strong>Mohammed Irfan</strong>
+    </div>
+
+    <!-- Testimonial 6 -->
+    <div style="background: white; color: black; padding: 20px; border-radius: 10px;">
+      ✅ "Impressed by their speed and neat cabling. Highly recommend for office security systems."<br><br>
+      — <strong>Sneha R.</strong>
+    </div>
+
+    <!-- Testimonial 7 -->
+    <div style="background: white; color: black; padding: 20px; border-radius: 10px;">
+      ✅ "I contacted Secure Vision on a weekend, and they still responded quickly. Very reliable team!"<br><br>
+      — <strong>Aarav Desai</strong>
+    </div>
+
+    <!-- Testimonial 8 -->
+    <div style="background: white; color: black; padding: 20px; border-radius: 10px;">
+      ✅ "The mobile app they set up with the cameras is user-friendly. I can check my office from anywhere!"<br><br>
+      — <strong>Priya Menon</strong>
+    </div>
+
+    <!-- Testimonial 9 -->
+    <div style="background: white; color: black; padding: 20px; border-radius: 10px;">
+      ✅ "They explained the options clearly and offered the best solution for my budget. Highly recommended!"<br><br>
+      — <strong>Rajiv Bhatia</strong>
+    </div>
+
+  </div>
+</section>
+  </div>
+  </div>
+  </div>
+
+
+<style>
+@keyframes fade {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  40% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 0; }
+}
+</style>
+
+
+
+
+<!-- ABOUT US SECTION -->
+<section id="about" style="display: none; background: rgba(107, 106, 106, 0.8); padding: 40px; border-radius: 12px; margin-top: 30px;">
+  <h2 style="text-align:center; color:#f3f6f8; font-size: 2em; margin-bottom: 20px;">About Us</h2>
+  
+  <p style="text-align:center; max-width: 700px; margin: 0 auto 30px;">
+    At <strong>SecureVision</strong>, we are dedicated to protecting what matters most—your home, your business, and your peace of mind. With over a decade of experience, our mission is to provide cutting-edge surveillance solutions that are reliable, affordable, and tailored to your needs.
+  </p>
+
+  <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 30px; margin-bottom: 40px;">
+    <section style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; padding: 40px; background-color: #f5faff;">
+
+  <!-- Service Card 1-->
+<div style="flex: 1 1 300px; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 20px; max-width: 350px;">
+
+  <div style="position: relative; width: 100px; margin: 0 auto;">
+
+    <!-- Image -->
+    <img src="cctv service.jpeg" alt="CCTV Service Image" style="width: 100px; display: block; border-radius: 8px;">
+
+    <!-- Hover Text -->
+    <div style="
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 150%;
+      height: 100%;
+      background-color: rgba(33, 85, 134, 0.8);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-size: 12px;
+      padding: 5px;
+      text-align: center;
+      border-radius: 8px;
+    " class="hover-text">
+      CCTV Service
+    </div>
+
+  </div>
+
+  <!-- Heading and Paragraph -->
+    <h3 style="color: #215586;">What We Do ? Complete CCTV Service Solutions</h3>
+    <p>We go beyond just installing cameras. Our team provides end-to-end CCTV solutions tailored to your specific property and security needs. Whether it's a first-time setup or ongoing support, we make sure your system works flawlessly—today and in the long run.</p>
+  </div>
+
+ 
+  
+  <!-- Service Card 2 -->
+<div style="flex: 1 1 300px; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 20px; max-width: 350px;">
+
+  <div style="position: relative; width: 100px; margin: 0 auto;">
+
+    <!-- Image -->
+    <img src="installation & electrical.jpeg" alt="Installation Image" style="width: 100px; display: block; border-radius: 8px;">
+
+    <!-- Hover Text -->
+    <div style="
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(33, 85, 134, 0.8);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-size: 12px;
+      padding: 5px;
+      text-align: center;
+      border-radius: 8px;
+    " class="hover-text">
+      Installation Info
+    </div>
+
+  </div>
+
+  <!-- Heading and Paragraph -->
+  <h3 style="color: #215586; margin-top: 15px;">Installation & Electrical Setup</h3>
+    <p>Our certified experts ensure every CCTV system is installed with precise camera angles, clean cabling, and secure electrical connections. We assess your layout for the best coverage and safety, all while maintaining an aesthetic and non-intrusive installation.</p>
+  </div>
+
+  <!-- Service Card 3 -->
+ <div style="flex: 1 1 300px; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 20px; max-width: 350px;">
+
+  <div style="position: relative; width: 100px; margin: 0 auto;">
+
+    <!-- Image -->
+    <img src="Maintainance.jpeg" alt="Maintenance & Health" style="width: 100px; display: block; border-radius: 8px;">
+
+    <!-- Hover Text -->
+    <div style="
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(33, 85, 134, 0.8);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-size: 12px;
+      padding: 5px;
+      text-align: center;
+      border-radius: 8px;
+    " class="hover-text">
+      Maintenance & Health
+    </div>
+
+  </div>
+
+  <!-- Heading and Paragraph -->
+    <h3 style="color: #215586;">Maintenance & Health Checks</h3>
+    <p>Your security system should never go silent. We offer routine maintenance to clean lenses, test backup power, and check for software or hardware issues. This keeps your surveillance system running with zero downtime and maximum reliability.</p>
+  </div>
+
+ <!-- Service Card 4 -->
+  <div style="flex: 1 1 300px; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 20px; max-width: 350px;">
+
+  <div style="position: relative; width: 100px; margin: 0 auto;">
+
+    <!-- Image -->
+    <img src="Cabling, Mounting & Troubleshooting.jpeg" alt="Cabling, Mounting" style="width: 100px; display: block; border-radius: 8px;">
+
+    <!-- Hover Text -->
+    <div style="
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(33, 85, 134, 0.8);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-size: 12px;
+      padding: 5px;
+      text-align: center;
+      border-radius: 8px;
+    " class="hover-text">
+      Cabling, Mounting
+    </div>
+
+  </div>
+
+  <!-- Heading and Paragraph -->
+    <h3 style="color: #215586;">Cabling, Mounting & Troubleshooting</h3>
+    <p>Loose wires, unstable mounts, or disconnected feeds? We handle all physical issues—replacing damaged cables, securing mounts, or re-routing for better concealment. Every detail counts when it comes to dependable security.</p>
+  </div>
+
+
+
+ <!-- Service Card 5 -->
+  <div style="flex: 1 1 300px; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 20px; max-width: 350px;">
+
+  <div style="position: relative; width: 100px; margin: 0 auto;">
+
+    <!-- Image -->
+    <img src="App & Remote.jpeg" alt="App & Remote Access" style="width: 100px; display: block; border-radius: 8px;">
+
+    <!-- Hover Text -->
+    <div style="
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(33, 85, 134, 0.8);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-size: 12px;
+      padding: 5px;
+      text-align: center;
+      border-radius: 8px;
+    " class="hover-text">
+      App & Remote Access
+    </div>
+
+  </div>
+
+  <!-- Heading and Paragraph -->
+    <h3 style="color: #215586;">App & Remote Access Issues</h3>
+    <p>Can’t view your cameras remotely? We specialize in resolving mobile app issues, reconnecting devices, and configuring remote access and notifications. Whether it’s login errors or app crashes, we’ll restore access quickly.</p>
+  </div>
+
+ <!-- Service Card 6 -->
+  <div style="flex: 1 1 300px; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 20px; max-width: 350px;">
+
+  <div style="position: relative; width: 100px; margin: 0 auto;">
+
+    <!-- Image -->
+    <img src="Recording.jpeg" alt="Recording, Offline Cam" style="width: 100px; display: block; border-radius: 8px;">
+
+    <!-- Hover Text -->
+    <div style="
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(33, 85, 134, 0.8);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-size: 12px;
+      padding: 5px;
+      text-align: center;
+      border-radius: 8px;
+    " class="hover-text">
+      Recording, Offline Cam
+    </div>
+
+  </div>
+
+  <!-- Heading and Paragraph -->
+    <h3 style="color: #215586;">Recording, Offline Cameras & More</h3>
+    <p>If your cameras go offline, stop recording, or show date/time mismatches, our diagnostics team can trace the issue and restore full function. From NVR firmware updates to storage errors—we fix it all.</p>
+  </div>
+
+ <!-- Service Card 7 -->
+  <div style="flex: 1 1 300px; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 20px; max-width: 350px;">
+
+  <div style="position: relative; width: 100px; margin: 0 auto;">
+
+    <!-- Image -->
+    <img src="Repair.jpeg" alt="Reliable Repair" style="width: 100px; display: block; border-radius: 8px;">
+
+    <!-- Hover Text -->
+    <div style="
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(33, 85, 134, 0.8);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-size: 12px;
+      padding: 5px;
+      text-align: center;
+      border-radius: 8px;
+    " class="hover-text">
+      Reliable Repair
+    </div>
+
+  </div>
+
+  <!-- Heading and Paragraph -->
+    <h3 style="color: #215586;">Reliable Repair Services</h3>
+    <p>We provide fast and dependable repair for faulty cameras, disconnected feeds, and malfunctioning systems. We keep spare parts on hand to resolve issues on the spot—so your safety is never compromised.</p>
+  </div>
+
+ 
+  
+</section>
+
+
+  <h3 style="text-align: center; color: #eff1f3; margin-bottom: 20px;">Meet Our Team</h3>
+  <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;">
+    <div class="team-container">
+    <div style="text-align: center; width: 180px;">
+      <img src="SS.jpeg" alt="Satyan Singh" width="100" height="100" />
+      <h4 style="margin: 10px 0 5px;">Satyan Singh</h4>
+      <p style="font-size: 0.9em;">Lead & Customer Relations & Security Consultant</p>
+    </div>
+    <div style="display: flex; gap: 20px; justify-content: center;">
+    <div style="text-align: center; width: 180px;">
+      <img src="adam.jpeg" alt="Adam" width="100" height="100" />
+      <h4 style="margin: 10px 0 5px;">Adam</h4>
+      <p style="font-size: 0.9em;">Lead Technician</p>
+    </div>
+    </div>
+    <div style="text-align: center; width: 180px;">
+      <img src="amit.jpeg" alt="Amit Joshi" width="100" height="100" />
+      <h4 style="margin: 10px 0 5px;">Amit Joshi</h4>
+      <p style="font-size: 0.9em;">System Analyst</p>
+    </div>
+    <div style="text-align: center; width: 180px;">
+      <img src="ravi.jpeg" alt="Ravi" width="100" height="100" />
+      <h4 style="margin: 10px 0 5px;">Ravi</h4>
+      <p style="font-size: 0.9em;">Security Consultant</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+
+<!-- CONTACT US SECTION -->
+ <section style="padding: 40px; display: flex; justify-content: center; gap: 40px; align-items: stretch;">
+
+<section id="contact" style="display: none; background: rgba(255,255,255,0.8); padding: 30px; border-radius: 12px; margin-top: 30px;">
+  <section style="background-color: #f2f2f2; padding: 40px;">
+  <div style="
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: auto;
+  ">
+
+  <h2 style="font-size: 32px; margin-bottom: 20px;">Contact Us</h2>
+  <!-- Contact Info -->
+    <div style="flex: 1; min-width: 300px;">
+      <h3 style="text-align: center;">Need Help Securing Your Property?</h3>
+      <h4>Hours</h4>
+      <p>Mon to Sat: 9:00 AM – 8:00 PM<br>
+      Emergency Support: 24/7 Available</p>
+
+      <p style="text-align: center;">Our team is here to provide expert advice and tailored security solutions for homes, offices, and businesses. Reach out today to schedule a consultation or ask a question.</p>
+<div style="display: flex; gap: 20px; justify-content: center;">
+
+ <div class="horizontal-layout">
+       <!-- Profile Card -->
+       <div class="form-box">
+    <img src="SS.jpeg" alt="Satyan Singh" />
+    <h3>Satyan Singh</h3>
+    <p>Lead & Customer Relations & Security Consultant</p>
+    <p>📞 +91-98765-10001</p><p>📞 +91-98765-43210</p>
+    <p>📧 <a href="mailto:singh@securevision.com">singh@securevision.com</a></p>
+      <p>📧 <a href="mailto:contact@securevision.com">contact@securevision.com</a></p>
+    </div>
+
+
+    <!-- Contact Form -->
+     <div class="form-box">
+  <form>
+    <input type="text" class="form-field" placeholder="Full Name" />
+    <input type="text" class="form-field" placeholder="Address" />
+    <input type="tel" class="form-field" placeholder="Mobile Number" />
+    <select class="form-field">
+          <option>Select Service</option>
+          <option>Installation</option>
+    <option>Electrical</option>
+    <option>Maitenance</option>
+    <option>Cabling or Mounting Issues</option>
+    <option>CCTV App Not Working / Remote Access Issues</option>
+    <option>Camera Not Recording / Offline</option>
+    <option>Date and Time Mismatch</option>
+    <option>Frequent Disconnections</option>
+    <option>Poor Video Quality</option>
+    <option>Wiring</option>
+    <option>Repair</option>
+        </select>
+        <input type="date" class="form-field" />
+    <input type="time" class="form-field" />
+    <textarea class="form-field" placeholder="Your Message"></textarea>
+        <button type="submit" style="width: 100%; padding: 10px; background: #333; color: white; border: none;">Submit</button>
+  </form>
+</div>
+</div>
+</section>
+
+
+
+
+  <!-- JavaScript -->
+<script src="script.js"></script>
+
+  <script>
+  // Get the current page filename
+  const page = window.location.pathname;
+
+  // Check if we're NOT on index.html (home)
+  if (!page.endsWith("index.html") && !page.endsWith("/")) {
+    const section = document.getElementById("home-features");
+    if (section) {
+      section.style.display = "none";
+    }
+  }
+</script>
+<script>
+  const BACKEND_URL = 'http://localhost:3000';
+
+  // Show/hide modals
+  function showSignup() {
+    document.getElementById("signupModal").style.display = "block";
+  }
+
+  function closeSignupModal() {
+    document.getElementById("signupModal").style.display = "none";
+  }
+
+  function showLogin() {
+    document.getElementById("loginModal").style.display = "block";
+  }
+
+  function closeLoginModal() {
+    document.getElementById("loginModal").style.display = "none";
+  }
+
+  // Submit signup
+  async function submitSignup() {
+    const name = document.getElementById("signupUsername").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
+    const confirmPassword = document.getElementById("signupConfirmPassword").value; 
+    const role = document.getElementById("signupRole").value;
+
+    if (!name || !email || !password || !confirmPassword || !role) {
+      alert("Please fill out all fields.");
+      return;
+    }
+    if (password !== confirmPassword) {
+      alert("Passwords do not match.");
+      return;
+    }
+     alert(`Signup successful for ${name} (${email}) as ${role}!`);
+  closeSignupModal();
+    try {
+      const res = await fetch(`${BACKEND_URL}/signup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, password, role })
+      });
+
+      const result = await res.json();
+      if (res.ok) {
+        alert("Signup successful!");
+        closeSignupModal();
+        document.getElementById("signupUsername").value = "";
+        document.getElementById("signupEmail").value = "";
+        document.getElementById("signupPassword").value = "";
+        document.getElementById("signupConfirmPassword").value = "";
+        document.getElementById("signupRole").value = "";
+      } else {
+        alert(result.message || "Signup failed.");
+      }
+    } catch (error) {
+      alert("Signup request failed.");
+    }
+  }
+
+  // Login by role
+  async function login(role) {
+    const email = document.getElementById(`${role}-username`).value.trim();
+    const password = document.getElementById(`${role}-password`).value;
+    const message = document.getElementById(`${role}-message`);
+
+    if (!email || !password) {
+      message.innerText = "Please enter both email and password.";
+      message.style.color = "red";
+      return;
+    }
+
+    try {
+      const res = await fetch(`${BACKEND_URL}/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password, role })
+      });
+
+      const result = await res.json();
+      if (res.ok) {
+        message.innerText = "Login successful!";
+        message.style.color = "green";
+        setTimeout(() => {
+          closeLoginModal();
+          // Optional: redirect or show dashboard
+        }, 1000);
+      } else {
+        message.innerText = result.message || "Login failed.";
+        message.style.color = "red";
+      }
+    } catch (error) {
+      message.innerText = "Login request failed.";
+      message.style.color = "red";
+    }
+  }
+</script>
+  
+</section>
+<script>
+ function showSection(sectionId) {
+  const sections = ['home', 'about', 'contact'];
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = (id === sectionId) ? 'block' : 'none';
+  });
+}
+document.getElementById("appointmentForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  
+  const name = document.getElementById("name").value.trim();
+  const date = document.getElementById("date").value;
+  const time = document.getElementById("time").value;
+
+  if (!name || !date || !time) {
+    alert("Please fill in all required fields.");
+    return;
+  }
+
+  const table = document.getElementById("appointmentsTable");
+  const newRow = document.createElement("tr");
+  newRow.innerHTML = `<td>${name}</td><td>${date}</td><td>${time}</td>`;
+  table.appendChild(newRow);
+
+  // Update appointment count
+  const count = document.getElementById("appointmentCount");
+  count.textContent = table.rows.length;
+
+  // Reset form
+  this.reset();
+});
+
+</script>
+
+
+
+
+
+<!-- Chat Box (Initially Visible or Hidden as Needed) -->
+<div id="chatBox" 
+     style="position: fixed; bottom: 80px; right: 20px; width: 300px; border-radius: 10px; background: white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); z-index: 1000; font-family: sans-serif; display: block;">
+</div>
+<script>
+  let isChatOpen = true;
+
+  function toggleChat() {
+    const chatBox = document.getElementById('chatBox');
+    isChatOpen = !isChatOpen;
+    chatBox.style.display = isChatOpen ? 'block' : 'none';
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('userInput');
+    const message = input.value.trim();
+    if (message) {
+      const chat = document.getElementById('chatMessages');
+      const userMsg = document.createElement('p');
+      userMsg.innerHTML = `<strong>You:</strong> ${message}`;
+      chat.appendChild(userMsg);
+      input.value = '';
+      chat.scrollTop = chat.scrollHeight;
+    }
+  }
+</script>
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/68443f8ae772da190e73f8bb/1it59gdl8';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+
+
+
+</body>
+</html>
